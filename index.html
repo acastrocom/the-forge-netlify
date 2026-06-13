@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KH5ZYCZKMV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-KH5ZYCZKMV');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Forge - Suite de Inmunización</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="forge-container">
+        <div class="selector-idioma" style="text-align: right; margin-bottom: 15px;">
+            <select id="lang-select" style="background: #222; color: #ff6600; border: 1px solid #ff6600; padding: 5px 10px; border-radius: 4px; cursor: pointer; font-weight: bold;">
+                <option value="es" selected>🇪🇸 Español</option>
+                <option value="en">🇺🇸 English</option>
+            </select>
+        </div>
+
+        <header>
+            <div class="logo-area">
+                <div class="engranaje">⚙️</div>
+                <h1>THE FORGE</h1>
+            </div>
+            <p class="subtitle">Suite Local de Inmunización de Datos e Integridad Artística</p>
+        </header>
+
+        <main>
+            <div id="drop-zone" class="drop-zone">
+                <p>Arrastra tus archivos aquí o haz clic para buscar</p>
+                <input type="file" id="file-input" style="display: none;">
+            </div>
+
+            <div class="opciones-forja">
+                <label for="nivel-toxicidad">Nivel de Protección:</label>
+                <select id="nivel-toxicidad">
+                    <option value="1">Ligero (Invisible)</option>
+                    <option value="2" selected>Blindaje (Recomendado)</option>
+                    <option value="3">Nivel Extremo (Alta distorsión)</option>
+                </select>
+            </div>
+
+            <div class="progress-container">
+                <div id="progress-bar" class="progress-bar"></div>
+            </div>
+
+            <div class="acciones-finales" style="margin-top: 20px; display: flex; gap: 15px;">
+                <button id="download-btn" disabled style="flex: 2;">Esperando archivo...</button>
+                <button id="cert-btn" disabled style="flex: 1; background: #ffffff; border: 1px solid var(--border); color: #718096; font-weight: bold; border-radius: 8px; transition: all 0.3s ease; font-size: 14px; box-shadow: 0 2px 4px rgba(0,0,0,0.02);">
+                    📜 Certificado
+                </button>
+            </div>
+
+            <div id="inspector-panel" class="inspector-panel" style="display: none;">
+                <h3>🔬 Taller de Inspección de Datos</h3>
+                <div class="panel-preview">
+                    <div>
+                        <span>Original (Vulnerable)</span>
+                        <div id="preview-izq" class="box-preview"></div>
+                    </div>
+                    <div>
+                        <span>Forjado (Escudo Activo)</span>
+                        <div id="preview-der" class="box-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <canvas id="canvas-taller" style="display: none;"></canvas>
+
+        <footer>
+            The Forge cumple con las directrices de autodefensa de PI. Leer nuestro 
+            <a href="#" id="abrir-etico" style="color: #ff6600; text-decoration: none; font-weight: bold;">Cumplimiento Ético</a>.
+        </footer>
+    </div>
+
+    <div id="modal-etico" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.8); z-index: 9999; align-items: center; justify-content: center;">
+        </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script>window.JSZip || document.write('<script src="jszip.min.js"><\/script>')</script>
+    <script src="script.js"></script>
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+          // 1. Cambiar el título principal (H1)
+          const mainTitle = document.querySelector('h1');
+          if (mainTitle) mainTitle.innerText = "Analyze, Inspect, and Package ZIP Data — 100% Locally";
+      
+          // 2. Cambiar el subtítulo o descripción (ajusta el selector si es un h2 o un p)
+          const subTitle = document.querySelector('h2') || document.querySelector('.description'); 
+          if (subTitle) subTitle.innerText = "Stop uploading sensitive files to unknown servers. The Forge is a fast, browser-based workshop for secure data inspection with zero-server dependency. Your files never leave your computer.";
+      
+          // 3. Insertar el banner de privacidad en el footer o al final del body
+          const privacyBanner = document.createElement('div');
+          privacyBanner.style.textAlign = 'center';
+          privacyBanner.style.padding = '15px';
+          privacyBanner.style.backgroundColor = '#f4f4f4'; // Cambia el color según el diseño
+          privacyBanner.innerHTML = "<p>🔒 <strong>Privacy First:</strong> Processing happens entirely in your browser using client-side technology. No logs, no tracking, no uploads.</p>";
+          document.body.appendChild(privacyBanner);
+        });
+      </script>
+</body>
+</html>
